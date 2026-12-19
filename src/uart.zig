@@ -15,12 +15,3 @@ pub fn putc(c: u8) void {
 pub fn puts(s: []const u8) void {
     for (s) |c| putc(c);
 }
-
-pub fn puthex(v: u64) void {
-    puts("0x");
-    var i: u7 = 64;
-    while (i > 0) {
-        i -= 4;
-        putc("0123456789abcdef"[@as(usize, @truncate(v >> @intCast(i))) & 0xf]);
-    }
-}

@@ -7,6 +7,8 @@ pub fn build(b: *std.Build) void {
         .os_tag = .freestanding,
         .abi = .none,
         .cpu_model = .{ .explicit = &std.Target.aarch64.cpu.cortex_a72 },
+        // MMU spenta = tutta la memoria e' Device: niente accessi non allineati
+        .cpu_features_add = std.Target.aarch64.featureSet(&.{.strict_align}),
     });
     const optimize = b.standardOptimizeOption(.{});
 
@@ -29,7 +31,7 @@ pub fn build(b: *std.Build) void {
 
     // Escape di QEMU su Ctrl-] (0x1d): Ctrl-A e' il prefix di tmux
     const qemu_args = [_][]const u8{
-        "qemu-system-aarch64", "-M",       "virt",
+        "qemu-system-aarch64", "-M",         "virt",
         "-cpu",                "cortex-a72", "-m",
         "128M",                "-nographic", "-echr",
         "0x1d",                "-kernel",

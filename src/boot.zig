@@ -11,7 +11,7 @@ comptime {
         \\    and     x1, x1, #0xff
         \\    cbnz    x1, halt
         \\
-        \\    // Abilita FP/SIMD in EL1: il codice generato da Zig può usare
+        \\    // Abilita FP/SIMD in EL1: il codice generato da Zig puo' usare
         \\    // i registri SIMD (es. memcpy/memset), altrimenti farebbe trap.
         \\    mov     x1, #(3 << 20)
         \\    msr     cpacr_el1, x1

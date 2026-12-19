@@ -1,5 +1,5 @@
 // Driver minimale per la PL011 della macchina QEMU "virt".
-// In QEMU la UART è già pronta: basta scrivere nel data register.
+// In QEMU la UART e' gia' pronta: basta scrivere nel data register.
 
 const UART0_BASE: usize = 0x0900_0000;
 const DR: *volatile u32 = @ptrFromInt(UART0_BASE + 0x00);
